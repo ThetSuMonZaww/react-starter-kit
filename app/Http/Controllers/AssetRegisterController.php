@@ -12,6 +12,7 @@ use App\Models\Branch;
 use App\Models\Department;
 use App\Services\Asset\DepreciationService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class AssetRegisterController extends Controller
 {
@@ -50,6 +51,7 @@ class AssetRegisterController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string',
+            'purchase_date' => 'required|date',
             'acquisition_date' => 'required|date',
             'condition' => 'required|string',
             'quantity' => 'required|numeric',
@@ -104,6 +106,8 @@ class AssetRegisterController extends Controller
         */
         $data['identity_code'] = $identityCode;
         $data['asset_code']    = $assetCode;
+        $data['created_by']    = Auth::id() ?? 0; // Default to 1 if no auth user
+        $data['updated_by']    = Auth::id() ?? 0; // Default to 1 if no auth user
 
         /*
         |--------------------------------------------------------------------------

@@ -34,6 +34,7 @@ export interface AssetRegisters {
   asset_code: string;
   name: string;
   acquisition_date: string;
+  purchase_date: string;
   quantity: number;
   unit_cost: number;
   total_cost: number;
@@ -111,6 +112,7 @@ export default function AssetRegisters({ asset_registers, categories, groups, as
     { accessorKey: "asset_code", header: "Asset Code", cell: ({ row }) => row.original.asset_code },
     { accessorKey: "name", header: "Name", cell: ({ row }) => row.original.name },
     { accessorKey: "acquisition_date", header: "Acquisition Date", cell: ({ row }) => row.original.acquisition_date },
+    { accessorKey: "purchase_date", header: "Purchase Date", cell: ({ row }) => row.original.purchase_date },
     { accessorKey: "category_id", id: "category", header: "Category", cell: ({ row }) => row.original.category?.name ?? "-" },
     { accessorKey: "group_id", id: "group", header: "Group", cell: ({ row }) => row.original.group?.name ?? "-" },
     { accessorKey: "asset_class_id", id: "class", header: "Class", cell: ({ row }) => row.original.asset_class?.name ?? "-" },
@@ -134,9 +136,23 @@ export default function AssetRegisters({ asset_registers, categories, groups, as
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => router.get(`/registers/${asset.id}/edit`)}>Edit</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.get(`/registers/${asset.id}/edit`)}>
+                <span className="block w-full hover:bg-primary hover:text-white px-2 py-1 rounded">
+                  Edit
+                </span>
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => handleDelete(asset.id)}>Delete</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleDelete(asset.id)}>
+                <span className="block w-full hover:bg-primary hover:text-white px-2 py-1 rounded">
+                  Delete
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => router.get(`/registers/${asset.id}/detail`)}>
+                <span className="block w-full hover:bg-primary hover:text-white px-2 py-1 rounded">
+                  Asset Detail
+                </span>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         );
@@ -242,7 +258,7 @@ export default function AssetRegisters({ asset_registers, categories, groups, as
                   table.getRowModel().rows.map(row => (
                     <TableRow key={row.id}>
                       {row.getVisibleCells().map(cell => (
-                        <TableCell key={cell.id} className={cell.column.id === 'asset_code' ? 'whitespace-nowrap' : ''}>
+                        <TableCell key={cell.id} className={cell.column.id === 'asset_code' || cell.column.id === 'purchase_date' || cell.column.id === 'aquisition_date' ? 'whitespace-nowrap' : ''}>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </TableCell>
                       ))}

@@ -98,9 +98,8 @@ export function AppSidebar() {
                                                 (item) => {
                                                     const ItemIcon =
                                                         item.icon
-                                                    const active =
-                                                        url === item.href
-
+                                                    const active = 
+                                                        item.href && url.startsWith(item.href)
                                                     return (
                                                         <SidebarMenuButton
                                                             key={item.title}
