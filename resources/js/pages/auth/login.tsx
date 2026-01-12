@@ -38,10 +38,9 @@ export default function Login({
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">Username</Label>
                                 <Input
                                     id="email"
-                                    type="email"
                                     name="email"
                                     required
                                     autoFocus

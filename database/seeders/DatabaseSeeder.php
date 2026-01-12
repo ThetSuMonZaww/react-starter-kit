@@ -15,12 +15,22 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $this->call(BranchSeeder::class);
+        $this->call(DepartmentSeeder::class);
+        $this->call(RoleSeeder::class);
+        $this->call(CategorySeeder::class);
+        $this->call(GroupSeeder::class);
+        $this->call(AssetClassSeeder::class);
+
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
             [
-                'name' => 'Test User',
+                'fullname' => 'Test User',
+                'username' => 'testuser',
                 'password' => 'password',
-                'email_verified_at' => now(),
+                'role_id' => 1,
+                'branch_id' => 1,
+                'department_id' => 1,
+                // 'email_verified_at' => now(),
             ]
         );
     }

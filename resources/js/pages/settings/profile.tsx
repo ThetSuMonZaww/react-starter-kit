@@ -54,38 +54,37 @@ export default function Profile({
                                     <Label htmlFor="name">Name</Label>
 
                                     <Input
-                                        id="name"
+                                        id="fullname"
                                         className="mt-1 block w-full"
-                                        defaultValue={auth.user.name}
-                                        name="name"
+                                        defaultValue={auth.user.fullname}
+                                        name="fullname"
                                         required
-                                        autoComplete="name"
+                                        autoComplete="fullname"
                                         placeholder="Full name"
                                     />
 
                                     <InputError
                                         className="mt-2"
-                                        message={errors.name}
+                                        message={errors.fullname}
                                     />
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="email">Email address</Label>
+                                    <Label htmlFor="username">Username</Label>
 
                                     <Input
-                                        id="email"
-                                        type="email"
+                                        id="username"
                                         className="mt-1 block w-full"
-                                        defaultValue={auth.user.email}
-                                        name="email"
+                                        defaultValue={auth.user.username}
+                                        name="username"
                                         required
                                         autoComplete="username"
-                                        placeholder="Email address"
+                                        placeholder="Username"
                                     />
 
                                     <InputError
                                         className="mt-2"
-                                        message={errors.email}
+                                        message={errors.username}
                                     />
                                 </div>
 

@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
+        <script src="{{ mix('js/app.js') }}" defer></script>
         <script>
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
@@ -32,8 +33,8 @@
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="{{ asset('StatusLogo.png') }}" sizes="any">
+        <link rel="icon" href="{{ asset('StatusLogo.png') }}" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         <link rel="preconnect" href="https://fonts.bunny.net">

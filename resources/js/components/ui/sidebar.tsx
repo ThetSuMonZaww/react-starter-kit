@@ -255,23 +255,23 @@ function SidebarTrigger({
 }: React.ComponentProps<typeof Button>) {
   const { toggleSidebar } = useSidebar()
 
-  return (
-    <Button
-      data-sidebar="trigger"
-      data-slot="sidebar-trigger"
-      variant="ghost"
-      size="icon"
-      className={cn("h-7 w-7", className)}
-      onClick={(event) => {
-        onClick?.(event)
-        toggleSidebar()
-      }}
-      {...props}
-    >
-      <PanelLeftIcon />
-      <span className="sr-only">Toggle Sidebar</span>
-    </Button>
-  )
+  // return (
+  //   <Button
+  //     data-sidebar="trigger"
+  //     data-slot="sidebar-trigger"
+  //     variant="ghost"
+  //     size="icon"
+  //     className={cn("h-7 w-7", className)}
+  //     onClick={(event) => {
+  //       onClick?.(event)
+  //       toggleSidebar()
+  //     }}
+  //     {...props}
+  //   >
+  //     <PanelLeftIcon />
+  //     <span className="sr-only">Toggle Sidebar</span>
+  //   </Button>
+  // )
 }
 
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
